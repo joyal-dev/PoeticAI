@@ -1,0 +1,293 @@
+:root {
+  font-family: "SF Pro Display", "SF Pro Text", "New York", "Times New Roman", serif;
+  color-scheme: dark;
+  --deep: #04050a;
+  --lavender: rgba(204, 178, 255, 0.85);
+  --mint: rgba(161, 255, 233, 0.75);
+  --peach: rgba(255, 198, 180, 0.9);
+  --glass: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #1a1a3a 0%, #05060f 55%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f5ff;
+  position: relative;
+}
+
+.site-header {
+  position: absolute;
+  top: 24px;
+  left: 4vw;
+  z-index: 3;
+}
+
+.brand {
+  font-family: "SF Pro Display", "SF Pro Text", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 40px rgba(5, 5, 12, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.scene {
+  position: relative;
+  width: min(1100px, 100%);
+  padding: 4vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fluid-shape {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0));
+  filter: blur(0.4px);
+  opacity: 0.7;
+  transform: scale(1);
+  mix-blend-mode: screen;
+}
+
+.shape-one {
+  top: -40px;
+  left: 20%;
+  background: radial-gradient(circle, rgba(182, 159, 255, 0.9), transparent 60%);
+}
+
+.shape-two {
+  bottom: 0;
+  right: 5%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(150, 255, 234, 0.8), transparent 55%);
+}
+
+.shape-three {
+  top: 25%;
+  right: 40%;
+  width: 340px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 189, 162, 0.85), transparent 65%);
+}
+
+.panel {
+  position: relative;
+  width: min(680px, 100%);
+  padding: clamp(32px, 3vw, 46px);
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(30, 30, 60, 0.65));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 20px 60px rgba(5, 5, 10, 0.8);
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.panel-heading {
+  margin-bottom: 2rem;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 8px;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 3vw, 3.2rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+.lead {
+  margin-top: 0.6rem;
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+input,
+.custom-select {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 16px 26px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(14px);
+}
+
+input:focus,
+.custom-select:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 18px rgba(161, 255, 233, 0.4);
+}
+
+.select-row {
+  display: flex;
+  gap: 16px;
+}
+
+.custom-select {
+  flex: 1;
+  background: linear-gradient(145deg, rgba(226, 210, 255, 0.65), rgba(164, 255, 247, 0.45));
+  color: #04060c;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 18px rgba(4, 6, 12, 0.25);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0l6 7 6-7z' fill='%2304060c'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center right 18px;
+  padding-right: 48px;
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.custom-select option {
+  background: rgba(7, 8, 16, 0.95);
+  color: #fefefe;
+}
+
+.custom-select::-ms-expand {
+  display: none;
+}
+
+.generate-button {
+  margin-top: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--mint), var(--peach));
+  color: #04060c;
+  cursor: pointer;
+  box-shadow: 0 18px 30px rgba(4, 6, 12, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(20px);
+}
+
+.generate-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 25px 35px rgba(4, 6, 12, 0.6);
+}
+
+.loading {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.poem-card {
+  margin-top: 2rem;
+  padding: 26px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(30px);
+  box-shadow: 0 30px 60px rgba(5, 5, 12, 0.65);
+  font-family: "New York", "Times New Roman", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-align: left;
+  min-height: 160px;
+  letter-spacing: 0.01em;
+  color: #f6f4ff;
+  position: relative;
+}
+
+.poem-card::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.actions button {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 10px 22px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, border 0.25s ease;
+}
+
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .select-row {
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}

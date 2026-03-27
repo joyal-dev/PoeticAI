@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Poem Creator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">PoeticAI</div>
+  </header>
+
+  <div class="scene">
+    <div class="fluid-shape shape-one"></div>
+    <div class="fluid-shape shape-two"></div>
+    <div class="fluid-shape shape-three"></div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <p class="eyebrow">AI Poem Generator</p>
+        <h1>Compose ethereal verse</h1>
+        <p class="lead">Describe a feeling, pick a tone, and let the muse unfold.</p>
+      </div>
+
+      <div class="form">
+        <input id="topic" placeholder="Enter topic (love, life, sadness...)" />
+
+        <div class="select-row">
+          <select id="tone" class="custom-select">
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="romantic">Romantic</option>
+            <option value="deep">Deep</option>
+          </select>
+
+          <select id="style" class="custom-select">
+            <option value="free verse">Free Verse</option>
+            <option value="rhyming">Rhyming</option>
+            <option value="haiku">Haiku</option>
+          </select>
+        </div>
+
+        <button class="generate-button" onclick="generatePoem()">Generate</button>
+      </div>
+
+      <div id="loading" class="loading hidden">Generating...</div>
+
+      <div class="poem-card hidden" id="output"></div>
+
+      <div class="actions hidden" id="action-buttons">
+        <button onclick="copyPoem()">Copy</button>
+        <button onclick="downloadPoem()">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
